@@ -74,7 +74,8 @@ export class Engine {
         e[8] += -e[0] * ox / F + jx * 2 / this.w; e[9] += -e[5] * oy / F + jy * 2 / this.h; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
       }
       U.uJit.value = (i + 0.5) / n; U.uSteps.value = Math.round(steps * .6); this.reflection();
-      U.uPass.value = 0; U.uSteps.value = steps; r.setRenderTarget(P.scene); r.clear(); r.render(this.scene, c);
+      U.uPass.value = 0; U.uSteps.value = steps; r.setRenderTarget(P.scene); r.clear();
+      const ck = this.inside; if (ck) { ck.visible = true; this.car.group.visible = false; } r.render(this.scene, c); if (ck) { ck.visible = false; this.car.group.visible = true; } // driver's view: cabin in the main pass only, reflections keep the car
       U.uDepth.value = P.scene.depthTexture; U.uUseDepth.value = 1; U.uRes.value.set(P.vol.width, P.vol.height);
       r.setRenderTarget(P.vol); r.setClearColor(0, 0); r.clear(); this.fx.fog(P, c, p); this.fx.render(r, c, 'vol');
       const u = P.comp.uniforms; u.tS.value = P.scene.texture; u.tV.value = P.vol.texture; u.uIVP.value.copy(ivp); u.uP1.value.copy(vp1); u.uVR.value.set(P.vol.width, P.vol.height); u.uTaps.value = n > 4 ? 5 : 11; P.pass(P.comp, P.compRT);

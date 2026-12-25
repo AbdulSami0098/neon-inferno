@@ -126,7 +126,7 @@ function surfaceNets(F, lo, hi, h) {
 }
 
 // Every car material writes alpha 0 so post knows which pixels move with the car.
-function tag(m, vs = '', fs = {}, key = '') {
+export function tag(m, vs = '', fs = {}, key = '') {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, fs.uniforms || {});
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vL; varying vec3 vLN; ${vs ? 'attribute float aRec; varying float vRec;' : ''}`)

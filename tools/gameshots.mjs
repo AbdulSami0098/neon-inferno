@@ -1,5 +1,5 @@
 // Drives the game frame by frame with a scripted player and saves stills. node tools/gameshots.mjs outdir [seed] [die-at seconds] t1 t2 ...
 import { open } from './browser.mjs'; import fs from 'node:fs'; const [out, seed, die, ...ts] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
 const { p, url, close } = await open(); await p.goto(url + 'game.html?manual'); await p.waitForFunction('window.__game', null, { timeout: 60000 }); await p.addScriptTag({ type: 'module', content: "import { bot } from '/tools/bot.mjs'; window.__bot = bot(.25);" }); await p.waitForFunction('window.__bot');
-await p.evaluate((s) => { __game.e.size(1280, 720); __game.sound.start = async () => {}; __game.start(s); window.T = 0; }, +seed);
+await p.evaluate(([s, D]) => { __game.e.size(1280, 720); __game.sound.start = async () => {}; __game.driver = D; __game.start(s); window.T = 0; }, [+seed, !!process.env.DRIVER]);
 for (const t of ts.map(Number)) { const d = await p.evaluate(([t, die]) => { const g = __game; while (T < t) { g.update(1 / 60, T < die ? __bot(g.sim) : 0); T += 1 / 60; } g.render(); g.render(); return [g.e.r.domElement.toDataURL('image/jpeg', .9), g.mode, g.sim.shots.length]; }, [t, +die]); fs.writeFileSync(`${out}/g${t.toFixed(2).padStart(6, '0')}.jpg`, Buffer.from(d[0].split(',')[1], 'base64')); console.log(t, d[1], d[2]); } await close();

@@ -31,10 +31,13 @@ missiles at painted marks, you steer clear, and one hit ends it.
 Drive first plays the film (`public/intro.mp4`, a small copy), then hands over to the game as the car passes the
 lens. Skip with the button, Esc or Enter. After re-exporting the film, run `npm run intro` to refresh that copy.
 
+`C` or the on-screen button switches between the chase view and the driver's view.
+
 Keys: left/right or A/D steer, P or Esc pause, M mute, Enter restart. Touch: hold the left or right half.
 
 - `src/game/sim.js`     rules and difficulty, no graphics; refuses to fire a salvo that has no way out
 - `src/game/game.js`    ties rules to the scene: endless tiling, effects, wreck, camera
+- `src/game/cockpit.js`  driver's view: cabin, yoke, live screens, threat map and alerts
 - `src/game/models.js`  gunship, missiles, target marks
 - `src/game/audio.js`   live engine, missile and blast synthesis
 - `src/game/main.js`    input, score display, menus, automatic resolution
@@ -43,5 +46,6 @@ Checks:
 
     node tools/simtest.mjs          # difficulty and fairness over many simulated runs
     node tools/gametest.mjs outdir  # plays it in Chrome: controls, pause, frame rate, death, restart
+    node tools/viewtest.mjs outdir  # driver's view: alerts lead to safety, switching, frame rate
     node tools/introtest.mjs outdir # opening film, handover, skip, missing-video fallback
     node tools/filmhash.mjs         # confirms shared code edits left the film's frames unchanged
