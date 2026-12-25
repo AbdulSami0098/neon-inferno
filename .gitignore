@@ -1,0 +1,7 @@
+node_modules
+dist
+.cache
+dist-game
+.vercel
+.env*
+.DS_Store

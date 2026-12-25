@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Inferno</title><link rel="icon" href="data:,">
+<style>
+:root{--bg:#0b0a12;--panel:#14121f;--line:#2b2740;--ink:#ece9f6;--dim:#9a94b5;--hot:#ff7a2e;--cy:#5fe0ee;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Avenir Next",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+main{width:min(100%,calc((100vh - 200px)*16/9));min-width:min(100%,560px)}
+#stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:4px}#stage canvas,#stage video{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);padding:16px;text-align:center}
+#bar{position:relative;height:28px;margin-top:12px;cursor:ew-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}#bar i{position:absolute;top:8px;bottom:8px;width:2px;background:var(--dim)}
+#head{position:absolute;top:2px;width:4px;height:24px;margin-left:-2px;background:var(--hot);border-radius:2px}
+#marks{position:relative;height:42px}#marks button{position:absolute;top:0;height:40px;border:0;background:none;text-align:left;padding:2px 6px;color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#marks b{display:block;font-weight:600}#marks span{font-size:12px}#marks .on{color:var(--ink)}#marks .on b{color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}.row>div{display:flex;gap:4px;align-items:center}.push{margin-left:auto}
+button,select,a.btn{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer;text-decoration:none}button:hover,a.btn:hover{border-color:var(--dim)}button:disabled{opacity:.4;cursor:default}#play{min-width:72px;background:var(--hot);border-color:var(--hot);color:#1a0a00;font-weight:600}[aria-pressed=true]{border-color:var(--cy);color:var(--cy)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}.num{font-variant-numeric:tabular-nums;color:var(--dim)}#time{color:var(--ink);min-width:52px;display:inline-block}
+</style></head><body><main>
+<div id="stage"><canvas id="view"></canvas><video id="film" src="neon-inferno.mp4" playsinline preload="metadata" hidden></video><audio id="snd" src="neon-inferno.wav" preload="auto"></audio><div id="msg">Building the city…</div></div>
+<div id="bar" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="599" aria-valuenow="0"><i style="left:30%"></i><i style="left:60%"></i><i style="left:80%"></i><div id="head"></div></div>
+<div id="marks"></div>
+<div class="row"><div><button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button></div>
+<div class="num"><span id="time"></span> <span id="frame"></span> · <span id="rate"></span></div>
+<div class="push"><button id="live" aria-pressed="true">Live 3D</button><button id="mp4" aria-pressed="false">Final MP4</button></div></div>
+<div class="row"><div><label for="quality">Playback size</label><select id="quality"><option value="auto">Auto</option><option value="640">640</option><option value="960">960</option><option value="1280">1280</option><option value="1920">1920</option></select></div><label><input type="checkbox" id="loop" checked> Loop</label><label><input type="checkbox" id="sound" checked> Sound</label><span class="num" id="fps"></span>
+<div class="push"><a class="btn" href="./game.html">Play the game</a><button id="full">Full screen</button><a class="btn" href="neon-inferno.mp4" download>Download MP4</a></div></div>
+</main><script type="module" src="/src/main.js"></script></body></html>

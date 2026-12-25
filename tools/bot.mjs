@@ -1,0 +1,5 @@
+import { KILL_X, HALF } from '../src/game/sim.js';
+export const bot = (react) => (s) => { const seen = s.shots.filter((m) => m.launched && !m.done && s.t - m.born > react && !(m.track && m.born + m.T - s.t > .6)).map((m) => ({ x: m.x, l: (m.hit || m.born + m.T) - s.t })).filter((m) => m.l > -.24).sort((a, b) => a.l - b.l);
+  if (!seen.length) return Math.max(-1, Math.min(1, -s.x * .3)); let n = 1; while (n < seen.length && seen[n].l - seen[n - 1].l < .25) n++; const w1 = seen.slice(0, n), w2 = seen.slice(n); let best = s.x, bc = 1e9;
+  for (let x = -HALF; x <= HALF; x += .25) { let c = Math.abs(x - s.x); for (const m of w1) { const d = Math.abs(m.x - x); if (d < KILL_X + .2) c += 1000; else if (d < KILL_X + .6) c += 1; } if (w2.length) { let r = 99; for (let y = -HALF; y <= HALF; y += .5) if (!w2.some((m) => Math.abs(m.x - y) < KILL_X + .3)) r = Math.min(r, Math.abs(y - x)); c += r * .9; } if (c < bc) { bc = c; best = x; } }
+  const e = best - s.x - s.vx * .07; return Math.abs(e) < .1 ? 0 : Math.max(-1, Math.min(1, e * 2.5)); };
