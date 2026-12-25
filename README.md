@@ -1,5 +1,7 @@
 # Neon Inferno
 
+**[Play the game](https://neon-inferno.vercel.app/game.html)** or [watch the film](https://neon-inferno.vercel.app). Pushes to `main` update the live site.
+
 A 10-second, 1080p60 cinematic in Three.js. All geometry, textures and effects are procedural.
 
     npm install
